@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRCSQA 2026 – Poster</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --deep:      #011a28;
+    --abyss:     #000f1a;
+    --ocean:     #0a4f72;
+    --mid:       #0f7aaa;
+    --bright:    #1ac8e8;
+    --foam:      #a0dff5;
+    --emerald:   #00e5a0;
+    --emerald-dk:#00b87a;
+    --emerald-lt:#80ffcc;
+    --jade:      #00c87a;
+    --sand:      #e6d09a;
+    --sand-lt:   #f7edcf;
+    --sand-md:   #dfc182;
+    --sand-dk:   #b8963e;
+    --driftwood: #7a5c2e;
+    --gold:      #f5c030;
+    --white:     #ffffff;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: radial-gradient(ellipse at center, #0a2a1a 0%, #050d0a 100%);
+    display: flex; flex-direction: column; align-items: center;
+    padding: 0 16px 60px; min-height: 100vh;
+  }
+
+  /* ══ TOOLBAR ══ */
+  #toolbar {
+    position: sticky; top: 0; z-index: 1000;
+    width: 100%; max-width: 1440px;
+    background: linear-gradient(90deg, #000f1a 0%, #011a28 50%, #001a10 100%);
+    border-bottom: 1px solid rgba(0,229,160,0.2);
+    border-radius: 0 0 16px 16px;
+    padding: 10px 28px;
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    box-shadow: 0 4px 30px rgba(0,229,160,0.15), 0 8px 40px rgba(0,0,0,0.6);
+    margin-bottom: 24px;
+  }
+  .tb-logo { font-family:'Cormorant Garamond',serif; font-size:15px; font-weight:600; color:var(--emerald); letter-spacing:1px; }
+  .tb-sep { width:1px; height:26px; background:rgba(0,229,160,0.2); }
+  .tb-btn {
+    background: rgba(0,229,160,0.08); border: 1px solid rgba(0,229,160,0.25);
+    border-radius: 8px; color: var(--foam); font-family:'DM Sans',sans-serif;
+    font-size:12px; font-weight:500; padding:6px 16px; cursor:pointer; transition:all .2s;
+    display:flex; align-items:center; gap:6px;
+  }
+  .tb-btn:hover { background:rgba(0,229,160,0.18); border-color:var(--emerald); color:var(--white); box-shadow:0 0 12px rgba(0,229,160,0.3); }
+  .tb-btn.active { background:rgba(0,229,160,0.22); border-color:var(--emerald); color:var(--emerald); }
+  .tb-btn.save { background:linear-gradient(135deg,var(--emerald-dk),#008a5a); border-color:var(--emerald); color:var(--deep); font-weight:700; }
+  .tb-btn.save:hover { box-shadow:0 0 24px rgba(0,229,160,0.5); transform:translateY(-1px); }
+  #edit-hint { font-size:11px; color:rgba(160,223,245,0.45); margin-left:auto; font-style:italic; }
+
+  body.edit-mode [contenteditable="true"] { outline:1.5px dashed rgba(0,229,160,0.4); border-radius:3px; cursor:text; transition:all .15s; }
+  body.edit-mode [contenteditable="true"]:hover { outline:1.5px solid var(--emerald); background:rgba(0,229,160,0.06); box-shadow:0 0 8px rgba(0,229,160,0.2); }
+  body.edit-mode [contenteditable="true"]:focus { outline:2px solid var(--gold); background:rgba(245,192,48,0.05); box-shadow:0 0 12px rgba(245,192,48,0.25); }
+
+  /* ══ POSTER ══ */
+  .poster {
+    width:1440px; background:var(--deep); border-radius:20px; overflow:hidden;
+    box-shadow: 0 0 0 1px rgba(0,229,160,0.12), 0 0 60px rgba(0,229,160,0.12), 0 30px 100px rgba(0,0,0,0.7);
+    display:flex; flex-direction:column; position:relative;
+  }
+
+  /* ══ OCEAN BAND ══ */
+  .ocean-band {
+    background:
+      radial-gradient(ellipse at 75% -10%, rgba(0,229,160,0.18) 0%, transparent 50%),
+      radial-gradient(ellipse at 20% 80%, rgba(0,200,122,0.10) 0%, transparent 40%),
+      linear-gradient(170deg, #000d18 0%, #012a40 30%, #0a5e82 65%, #0e9ab0 100%);
+    padding:36px 52px 0; position:relative; overflow:hidden; flex-shrink:0;
+    min-height: 220px;
+  }
+
+  /* Bioluminescent particles */
+  .particles { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+  .p-dot { position:absolute; border-radius:50%; animation:floatUp linear infinite; }
+  @keyframes floatUp {
+    0%  { transform:translateY(100%) scale(1); opacity:0; }
+    10% { opacity:1; }
+    90% { opacity:.6; }
+    100%{ transform:translateY(-140px) scale(.2); opacity:0; }
+  }
+
+  .horizon-glow {
+    position:absolute; bottom:0; left:0; right:0; height:3px;
+    background:linear-gradient(90deg, transparent 0%, var(--emerald) 20%, var(--bright) 50%, var(--emerald) 80%, transparent 100%);
+    opacity:.6; animation:shimmerBar 3s ease-in-out infinite;
+  }
+  @keyframes shimmerBar { 0%,100%{opacity:.4;} 50%{opacity:.9;} }
+
+  .sun-glow {
+    position:absolute; top:-90px; right:200px; width:320px; height:320px; border-radius:50%;
+    background:radial-gradient(circle, rgba(255,210,50,0.28) 0%, rgba(0,229,160,0.08) 40%, transparent 70%);
+    animation:sunPulse 6s ease-in-out infinite; pointer-events:none;
+  }
+  @keyframes sunPulse { 0%,100%{transform:scale(1);opacity:.8;} 50%{transform:scale(1.1);opacity:1;} }
+
+  .aurora {
+    position:absolute; top:0; right:0; width:400px; height:200px;
+    background:radial-gradient(ellipse at top right, rgba(0,229,160,0.22) 0%, rgba(0,180,120,0.08) 50%, transparent 70%);
+    pointer-events:none; animation:auroraShift 8s ease-in-out infinite alternate;
+  }
+  @keyframes auroraShift { 0%{opacity:.6;transform:scale(1) rotate(0deg);} 100%{opacity:1;transform:scale(1.05) rotate(2deg);} }
+
+  /* ══ WHALE ANIMATION ══ */
+  .whale-scene {
+    position:relative;
+    width: 200px;
+    height: 180px;
+    flex-shrink: 0;
+    align-self: flex-end;
+    overflow: visible;
+    pointer-events: none; z-index: 3;
+  }
+
+  /* Whale body group */
+  .whale-group {
+    position:absolute; bottom:0; left:0;
+    transform-origin: 50% 100%;
+    animation: whaleBreath 0.1s linear; /* will be overridden by breach */
+  }
+
+  /* The full breach animation */
+  @keyframes whaleBreach {
+    0%   { transform: translateY(180px) rotate(20deg); opacity:0; }
+    5%   { opacity:1; }
+    30%  { transform: translateY(-20px) rotate(-15deg); opacity:1; }
+    45%  { transform: translateY(-40px) rotate(-25deg); opacity:1; }
+    60%  { transform: translateY(-20px) rotate(-10deg); opacity:1; }
+    80%  { transform: translateY(160px) rotate(15deg); opacity:.8; }
+    90%  { transform: translateY(190px) rotate(20deg); opacity:0; }
+    100% { transform: translateY(200px) rotate(20deg); opacity:0; }
+  }
+
+  .whale-group {
+    animation: whaleBreach 4.5s cubic-bezier(0.25,0.46,0.45,0.94) infinite;
+    animation-delay: 1s;
+  }
+
+  /* Splash drops */
+  .splash-drop {
+    position:absolute; border-radius:50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.9), rgba(160,230,255,0.4));
+    animation: splashAnim ease-out infinite;
+    opacity: 0;
+  }
+  @keyframes splashAnim {
+    0%   { transform: translate(0,0) scale(0); opacity:0; }
+    20%  { opacity:1; }
+    100% { transform: translate(var(--sx), var(--sy)) scale(1.2); opacity:0; }
+  }
+
+  /* Splash ring */
+  .splash-ring {
+    position:absolute; bottom:16px; left:60px;
+    width:120px; height:30px; border-radius:50%;
+    border: 2px solid rgba(255,255,255,0.5);
+    animation: ringExpand 4.5s ease-out infinite;
+    animation-delay: 1s;
+    opacity:0;
+  }
+  @keyframes ringExpand {
+    0%,35% { transform:scale(0); opacity:0; }
+    40%    { transform:scale(0.2); opacity:.8; }
+    65%    { transform:scale(1); opacity:.4; }
+    80%    { transform:scale(1.3); opacity:0; }
+    100%   { opacity:0; }
+  }
+
+  .splash-ring2 {
+    position:absolute; bottom:12px; left:40px;
+    width:160px; height:24px; border-radius:50%;
+    border: 1.5px solid rgba(0,229,160,0.4);
+    animation: ringExpand2 4.5s ease-out infinite;
+    animation-delay: 1.15s;
+    opacity:0;
+  }
+  @keyframes ringExpand2 {
+    0%,37% { transform:scale(0); opacity:0; }
+    42%    { transform:scale(0.2); opacity:.6; }
+    70%    { transform:scale(1); opacity:.25; }
+    85%    { transform:scale(1.4); opacity:0; }
+    100%   { opacity:0; }
+  }
+
+  /* ══ HEADER INNER ══ */
+  .header-inner {
+    display:flex; align-items:flex-start; gap:36px; position:relative; z-index:2;
+  }
+
+  .logo-ring {
+    flex-shrink:0; width:108px; height:108px; border-radius:50%;
+    border:2px solid rgba(0,229,160,0.4); background:rgba(0,229,160,0.06);
+    backdrop-filter:blur(8px); display:flex; align-items:center; justify-content:center;
+    box-shadow:0 0 20px rgba(0,229,160,0.25), inset 0 0 20px rgba(0,229,160,0.05);
+    animation:ringPulse 4s ease-in-out infinite;
+  }
+  @keyframes ringPulse {
+    0%,100%{ box-shadow:0 0 20px rgba(0,229,160,0.25),inset 0 0 20px rgba(0,229,160,0.05); }
+    50%    { box-shadow:0 0 36px rgba(0,229,160,0.45),inset 0 0 20px rgba(0,229,160,0.1); }
+  }
+
+  .header-titles { flex:1; }
+  .org-tag { font-size:10px; font-weight:500; letter-spacing:3.5px; text-transform:uppercase; color:var(--emerald); margin-bottom:8px; text-shadow:0 0 12px rgba(0,229,160,0.6); }
+  .main-title { font-family:'Cormorant Garamond',serif; font-size:52px; font-weight:700; line-height:1; color:var(--white); text-shadow:0 2px 30px rgba(0,0,0,0.4); }
+  .main-title em { font-family:'Great Vibes', cursive; color:var(--gold); font-style:normal; font-size:1.25em; text-shadow:0 0 40px rgba(245,192,48,0.6), 0 0 80px rgba(245,192,48,0.2); letter-spacing:2px; }
+  .tagline { font-size:12.5px; font-weight:300; color:var(--foam); margin-top:10px; letter-spacing:1px; }
+  .region-badges { display:flex; flex-wrap:wrap; gap:6px; margin-top:14px; }
+  .badge {
+    font-size:9.5px; font-weight:500; background:rgba(0,229,160,0.08); border:1px solid rgba(0,229,160,0.25);
+    color:var(--foam); border-radius:20px; padding:3px 10px; backdrop-filter:blur(4px); transition:all .2s;
+  }
+
+  .web-col { flex-shrink:0; text-align:right; position:relative; z-index:2; }
+  .web-header { font-size:10.5px; letter-spacing:2.5px; text-transform:uppercase; color:var(--emerald); font-weight:700; margin-bottom:12px; text-shadow:0 0 10px rgba(0,229,160,0.5); }
+  .wlink { display:flex; align-items:center; justify-content:flex-end; gap:6px; font-size:12.5px; font-weight:600; color:var(--bright); text-decoration:none; padding:2px 0; }
+
+  .wave-svg { display:block; width:100%; line-height:0; flex-shrink:0; }
+
+  /* ══ SAND BODY — LIVELY! ══ */
+  .sand-body {
+    background:
+      /* floating sea life glows */
+      radial-gradient(ellipse at 8% 30%, rgba(0,200,120,0.12) 0%, transparent 30%),
+      radial-gradient(ellipse at 92% 60%, rgba(0,180,200,0.10) 0%, transparent 28%),
+      radial-gradient(ellipse at 50% 85%, rgba(0,180,100,0.07) 0%, transparent 35%),
+      /* ripple lines */
+      repeating-linear-gradient(55deg, rgba(184,150,62,0.06) 0px, rgba(184,150,62,0.06) 1px, transparent 1px, transparent 9px),
+      linear-gradient(180deg, #f0e4b8 0%, #e8d49e 100%);
+    flex:1; padding:30px 44px 0; position:relative; overflow:hidden;
+  }
+
+  /* Decorative floating elements in sand section */
+  .sand-deco {
+    position:absolute; pointer-events:none; font-size:28px;
+    opacity:0.18; user-select:none;
+    animation: floatDeco ease-in-out infinite alternate;
+  }
+  @keyframes floatDeco {
+    0%   { transform: translateY(0) rotate(-5deg); }
+    100% { transform: translateY(-10px) rotate(5deg); }
+  }
+
+  /* Gentle water ripples at top of sand section */
+  .sand-ripple {
+    position:absolute; top:0; left:0; right:0; height:60px; pointer-events:none; overflow:hidden;
+  }
+  .sand-ripple::before, .sand-ripple::after {
+    content:''; position:absolute; top:0; left:-100%; right:-100%;
+    height:2px; border-radius:50%;
+    background:linear-gradient(90deg, transparent, rgba(0,200,160,0.25), transparent);
+  }
+  .sand-ripple::before { animation:rippleMove 4s linear infinite; top:8px; }
+  .sand-ripple::after  { animation:rippleMove 4s linear infinite 2s; top:20px; opacity:.5; }
+  @keyframes rippleMove { 0%{transform:translateX(-20%)} 100%{transform:translateX(20%)} }
+
+  .main-grid { display:grid; grid-template-columns:1fr 1.12fr 1fr; gap:22px; margin-bottom:22px; position:relative; z-index:1; }
+
+  /* ── CARDS ── */
+  .card {
+    background: linear-gradient(145deg, rgba(224,248,242,0.97) 0%, rgba(210,242,232,0.95) 50%, rgba(220,244,255,0.96) 100%);
+    border-radius:14px; padding:20px 22px;
+    box-shadow:0 4px 20px rgba(10,79,114,0.10); position:relative; overflow:hidden;
+    backdrop-filter:blur(4px); transition:box-shadow .3s, transform .2s;
+    border: 1px solid rgba(0,180,130,0.14);
+  }
+  .card:hover { box-shadow:0 8px 32px rgba(0,180,100,0.18); transform:translateY(-2px); }
+
+  /* Coloured top bar */
+  .card::before {
+    content:''; position:absolute; top:0; left:0; right:0; height:3px;
+    background:linear-gradient(90deg, var(--mid), var(--bright)); border-radius:3px 3px 0 0;
+  }
+  .card.gold-top::before  { background:linear-gradient(90deg, var(--sand-dk), var(--gold)); }
+  .card.green-top::before { background:linear-gradient(90deg, var(--jade), var(--emerald)); }
+  .card.sand-top::before  { background:linear-gradient(90deg, var(--driftwood), var(--sand-dk)); }
+
+  /* Subtle corner glow */
+  .card .corner-glow {
+    position:absolute; top:-20px; right:-20px; width:80px; height:80px; border-radius:50%;
+    background:radial-gradient(circle, rgba(0,229,160,0.12) 0%, transparent 70%); pointer-events:none;
+  }
+
+  .ctitle {
+    font-family:'Cormorant Garamond',serif; font-size:21px; font-weight:700;
+    color:var(--ocean); margin-bottom:10px; display:flex; align-items:center; gap:8px;
+  }
+  .pip { width:7px; height:7px; border-radius:50%; background:var(--bright); flex-shrink:0; box-shadow:0 0 6px rgba(26,200,232,0.7); }
+  .pip.green { background:var(--emerald); box-shadow:0 0 8px rgba(0,229,160,0.8); }
+  .pip.gold  { background:var(--gold);    box-shadow:0 0 8px rgba(245,192,48,0.7); }
+  .pip.sand  { background:var(--sand-dk); box-shadow:0 0 6px rgba(184,150,62,0.5); }
+
+  .card p { font-size:14px; font-weight:500; color:#1e3d30; line-height:1.7; }
+  .card ul { list-style:none; }
+
+  /* ★ STARFISH BULLETS ★ */
+  .card ul li, .starfish-list li {
+    padding:5px 0; border-bottom:1px solid rgba(0,160,100,0.15);
+    display:flex; align-items:flex-start; gap:9px; font-size:14px; font-weight:500; color:#1e3d30; line-height:1.6;
+  }
+  .card ul li:last-child, .starfish-list li:last-child { border-bottom:none; }
+  .card ul li::before, .starfish-list li::before {
+    content:''; display:inline-block; width:30px; height:18px; flex-shrink:0; margin-top:2px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 24'%3E%3Cpath d='M4 18 C4 18 8 4 18 6 C26 8 26 18 34 16 C42 14 44 6 52 8 C56 9 58 12 58 12' stroke='%231ac8e8' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-size:contain; background-repeat:no-repeat; background-position:center;
+    filter: drop-shadow(0 0 4px rgba(26,200,232,0.7));
+  }
+  .starfish-list li::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 24'%3E%3Cpath d='M4 18 C4 18 8 4 18 6 C26 8 26 18 34 16 C42 14 44 6 52 8 C56 9 58 12 58 12' stroke='%2300e5a0' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    filter: drop-shadow(0 0 5px rgba(0,229,160,0.8));
+  }
+  .starfish-list li { border-bottom-color: rgba(0,160,100,0.15); color: #1e3d30; font-size:14px; font-weight:500; }
+
+  /* Objectives card: uses shell bullets */
+  .shell-list li::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 24'%3E%3Cpath d='M4 18 C4 18 8 4 18 6 C26 8 26 18 34 16 C42 14 44 6 52 8 C56 9 58 12 58 12' stroke='%23f5c030' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    filter: drop-shadow(0 0 4px rgba(245,192,48,0.7));
+  }
+
+  .stack { display:flex; flex-direction:column; gap:18px; }
+
+  .center-card {
+    background:rgba(255,255,254,0.93); border-radius:14px; padding:22px 24px;
+    box-shadow:0 4px 20px rgba(10,79,114,0.10); display:flex; flex-direction:column;
+    position:relative; overflow:hidden; backdrop-filter:blur(4px); transition:box-shadow .3s, transform .2s;
+    border:1px solid rgba(0,180,120,0.08);
+  }
+  .center-card::before {
+    content:''; position:absolute; top:0; left:0; right:0; height:3px;
+    background:linear-gradient(90deg, var(--ocean), var(--emerald-dk), var(--bright));
+  }
+  .center-card:hover { box-shadow:0 8px 32px rgba(0,200,122,0.16); transform:translateY(-2px); }
+
+  /* Coral decorative element inside center card */
+  .coral-deco {
+    position:absolute; bottom:-8px; right:10px; font-size:42px; opacity:.10;
+    pointer-events:none; transform:rotate(-5deg);
+  }
+
+  /* Seashell emoji background on objectives card */
+  .ocean-bg-deco {
+    position:absolute; bottom:4px; right:8px; font-size:38px; opacity:.09;
+    pointer-events:none; transform:rotate(15deg);
+  }
+
+  /* ══ SPONSOR STRIP ══ */
+  .sponsor-strip {
+    background:linear-gradient(135deg, #012a3e 0%, #011620 40%, #001a0f 100%);
+    border:1px solid rgba(0,229,160,0.2); margin:0 44px; border-radius:12px; padding:16px 28px;
+    display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;
+    box-shadow:0 6px 30px rgba(0,0,0,0.2), 0 0 20px rgba(0,229,160,0.08);
+    position:relative; z-index:1;
+  }
+  .sponsor-strip p { font-size:13.5px; font-weight:500; color:rgba(255,255,255,0.9); line-height:1.5; }
+  .sponsor-strip strong { color:var(--gold); }
+  .semail {
+    background:rgba(0,229,160,0.1); border:1px solid rgba(0,229,160,0.3); border-radius:20px; padding:7px 20px;
+    font-size:13px; font-weight:700; color:var(--emerald-lt); letter-spacing:.3px; white-space:nowrap;
+    box-shadow:0 0 12px rgba(0,229,160,0.15);
+  }
+
+  /* ══ BOD BAND ══ */
+  .bod-band {
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(0,229,160,0.10) 0%, transparent 50%),
+      radial-gradient(ellipse at 15% 100%, rgba(0,180,100,0.08) 0%, transparent 40%),
+      radial-gradient(ellipse at 85% 80%, rgba(26,200,232,0.06) 0%, transparent 35%),
+      linear-gradient(180deg, #011a28 0%, #000f18 100%);
+    padding:30px 52px 36px; color:var(--white); position:relative; overflow:hidden;
+  }
+  .bod-band::before {
+    content:''; position:absolute; inset:0;
+    background-image: linear-gradient(rgba(0,229,160,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(0,229,160,0.04) 1px, transparent 1px);
+    background-size:40px 40px; pointer-events:none;
+  }
+  .bod-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; position:relative; z-index:1; }
+  .bod-title { font-family:'Cormorant Garamond',serif; font-size:28px; font-weight:700; color:var(--gold); text-shadow:0 0 20px rgba(245,192,48,0.4); }
+  .bod-sub { font-size:11px; color:var(--emerald); letter-spacing:2.5px; text-transform:uppercase; margin-top:3px; font-weight:600; }
+  .glow-line { height:1px; margin:0 0 20px; background:linear-gradient(90deg, transparent 0%, var(--emerald) 20%, var(--bright) 50%, var(--emerald) 80%, transparent 100%); opacity:.35; position:relative; z-index:1; box-shadow:0 0 8px rgba(0,229,160,0.4); }
+
+  .people-row { display:flex; justify-content:space-between; align-items:flex-end; padding-top:4px; position:relative; z-index:1; }
+  .person { text-align:center; flex:1; padding:0 7px; border-right:1px solid rgba(0,229,160,0.08); }
+  .person:last-child { border-right:none; }
+  .p-role { font-size:10px; text-transform:uppercase; letter-spacing:1.5px; font-weight:700; margin-bottom:8px; }
+  .p-role.officer-lbl { color:var(--gold); text-shadow:0 0 8px rgba(245,192,48,0.4); }
+  .p-role.director-lbl { color:var(--bright); }
+  .p-role.liaison-lbl { color:var(--emerald); text-shadow:0 0 8px rgba(0,229,160,0.4); }
+  .avatar-wrap { position:relative; display:inline-block; margin:0 auto 8px; }
+  /* Green glow disc sitting behind each avatar */
+  .avatar-wrap::before {
+    content:''; position:absolute; border-radius:50%;
+    inset:-10px;
+    background: radial-gradient(circle, rgba(0,229,160,0.35) 0%, rgba(0,229,160,0.15) 40%, transparent 70%);
+    animation: avatarGlowBg 3s ease-in-out infinite;
+    z-index: 0;
+  }
+  @keyframes avatarGlowBg {
+    0%,100% { opacity:.6; transform:scale(1); }
+    50%      { opacity:1;  transform:scale(1.1); }
+  }
+  .glow-ring {
+    position:absolute; inset:-6px; border-radius:50%; background:transparent;
+    animation:avatarGlow 3s ease-in-out infinite;
+    z-index: 2;
+  }
+  @keyframes avatarGlow {
+    0%,100% { opacity:.7; }
+    50%     { opacity:1; }
+  }
+  .avatar { display:block; border-radius:50%; object-fit:cover; position:relative; z-index:1; }
+  .avatar.lg { width:60px; height:60px; border:2px solid rgba(26,200,232,0.5); }
+  .avatar.sm { width:48px; height:48px; border:2px solid rgba(0,229,160,0.35); }
+  .p-name { font-size:11.5px; font-weight:700; color:var(--white); line-height:1.3; }
+  .p-name.sm { color:#b0d8e8; font-weight:600; font-size:10.5px; }
+  .v-divider { width:1px; height:80px; background:linear-gradient(to bottom, transparent, rgba(0,229,160,0.3), transparent); align-self:center; flex-shrink:0; margin:0 4px; }
+  .footer-line { text-align:center; margin-top:22px; padding-top:16px; border-top:1px solid rgba(0,229,160,0.1); font-size:11px; font-weight:600; letter-spacing:3px; text-transform:uppercase; color:rgba(0,229,160,0.35); position:relative; z-index:1; }
+  @media print {
+    @page {
+      size: landscape;
+      margin: 0;
+    }
+    html {
+      width: 100% !important;
+      height: 100% !important;
+      overflow: hidden !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    body {
+      width: 100% !important;
+      height: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      background: white !important;
+      overflow: hidden !important;
+      display: block !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    #toolbar { display: none !important; }
+    .poster {
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      overflow: hidden !important;
+      page-break-after: avoid !important;
+      page-break-before: avoid !important;
+      page-break-inside: avoid !important;
+      break-inside: avoid !important;
+    }
+    *, *::before, *::after {
+      animation-play-state: paused !important;
+      page-break-inside: avoid !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOOLBAR -->
+<div id="toolbar">
+  <span class="tb-logo">✦ PRCSQA Poster</span>
+  <div class="tb-sep"></div>
+  <button class="tb-btn" id="toggleEdit" onclick="toggleEditMode()">
+    <span id="editIcon">✏️</span><span id="editLabel">Enable Editing</span>
+  </button>
+  <div class="tb-sep"></div>
+  <button class="tb-btn save" onclick="saveHTML()">💾 Save Poster</button>
+  <div class="tb-sep"></div>
+  <button class="tb-btn" id="printBtn" onclick="freezeAndPrint()" style="background:linear-gradient(135deg,#005a8a,#003a5c);border-color:var(--bright);color:var(--foam);">🖨️ Print / Save PDF</button>
+  <span id="edit-hint">Enable editing, then click any text to change it</span>
+</div>
+
+<!-- POSTER -->
+<div class="poster" id="poster">
+
+  <!-- OCEAN BAND -->
+  <div class="ocean-band">
+    <div class="particles">
+      <div class="p-dot" style="width:4px;height:4px;left:5%;bottom:0;background:var(--emerald);box-shadow:0 0 6px var(--emerald);animation-duration:7s;animation-delay:0s;"></div>
+      <div class="p-dot" style="width:3px;height:3px;left:12%;bottom:0;background:var(--bright);box-shadow:0 0 5px var(--bright);animation-duration:9s;animation-delay:1.5s;"></div>
+      <div class="p-dot" style="width:5px;height:5px;left:30%;bottom:0;background:var(--emerald);box-shadow:0 0 8px var(--emerald);animation-duration:6s;animation-delay:.5s;"></div>
+      <div class="p-dot" style="width:3px;height:3px;left:50%;bottom:0;background:var(--emerald-lt);box-shadow:0 0 5px var(--emerald-lt);animation-duration:8s;animation-delay:2s;"></div>
+      <div class="p-dot" style="width:4px;height:4px;left:65%;bottom:0;background:var(--bright);box-shadow:0 0 6px var(--bright);animation-duration:7.5s;animation-delay:.8s;"></div>
+      <div class="p-dot" style="width:3px;height:3px;left:78%;bottom:0;background:var(--emerald);box-shadow:0 0 5px var(--emerald);animation-duration:9.5s;animation-delay:3s;"></div>
+      <div class="p-dot" style="width:4px;height:4px;left:88%;bottom:0;background:var(--emerald);box-shadow:0 0 7px var(--emerald);animation-duration:6.5s;animation-delay:1s;"></div>
+    </div>
+    <div class="sun-glow"></div>
+    <div class="aurora"></div>
+    <div class="horizon-glow"></div>
+
+    <div class="header-inner">
+      <div class="logo-ring">
+        <svg width="86" height="86" viewBox="0 0 86 86">
+          <defs><radialGradient id="lgBg" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#0a5e8a"/><stop offset="100%" stop-color="#021828"/></radialGradient></defs>
+          <circle cx="43" cy="43" r="42" fill="url(#lgBg)"/>
+          <path d="M10 55 Q22 42 34 55 Q46 68 58 55 Q70 42 80 55" stroke="#00e5a0" stroke-width="2.5" fill="none" opacity=".9"/>
+          <path d="M10 46 Q22 33 34 46 Q46 59 58 46 Q70 33 80 46" stroke="#1ac8e8" stroke-width="2" fill="none" opacity=".6"/>
+          <path d="M10 64 Q22 56 34 64 Q46 72 58 64 Q70 56 80 64" stroke="#00e5a0" stroke-width="1.5" fill="none" opacity=".4"/>
+          <text x="43" y="32" text-anchor="middle" font-family="Georgia,serif" font-size="11" font-weight="bold" fill="white" letter-spacing="1">PRCSQA</text>
+          <text x="43" y="76" text-anchor="middle" font-family="sans-serif" font-size="6.5" fill="#a0dff5" letter-spacing="1">Pacific Regional</text>
+        </svg>
+      </div>
+
+      <div class="header-titles">
+        <div class="org-tag" contenteditable="false">Pacific Regional Chapter · Society of Quality Assurance</div>
+        <div class="main-title" contenteditable="false">Riding the Wave<br>of <em>Quality</em></div>
+        <div class="tagline" contenteditable="false">Annual Chapter Overview &amp; 2026 Board of Directors</div>
+        <div class="region-badges">
+          <span class="badge" contenteditable="false">🐻 California</span>
+          <span class="badge" contenteditable="false">🏔 Washington</span>
+          <span class="badge" contenteditable="false">🌲 Oregon</span>
+          <span class="badge" contenteditable="false">💎 Idaho</span>
+          <span class="badge" contenteditable="false">🎲 Nevada</span>
+          <span class="badge" contenteditable="false">🌺 Hawaii</span>
+          <span class="badge" contenteditable="false">❄️ Alaska</span>
+          <span class="badge" contenteditable="false">🍁 Alberta &amp; Yukon, CA</span>
+        </div>
+      </div>
+
+      <div class="web-col">
+        <div class="web-header">🌐 Web Presence</div>
+        <div style="display:flex;flex-direction:column;gap:5px;align-items:flex-end;">
+          <span class="wlink" contenteditable="false">🔵 www.prcsqa.org</span>
+          <span class="wlink" contenteditable="false">💼 LinkedIn · groups/3193973</span>
+          <span class="wlink" contenteditable="false">🐦 @prcsqa</span>
+          <span class="wlink" contenteditable="false">📝 prcsqa.wordpress.com</span>
+          <span class="wlink" contenteditable="false">📘 Facebook · @prcsqa</span>
+        </div>
+      </div>
+
+      <!-- 🐋 WHALE — inline after web links -->
+      <div class="whale-scene">
+        <div class="splash-ring"></div>
+        <div class="splash-ring2"></div>
+        <div class="splash-drop" style="width:6px;height:6px;bottom:25px;left:70px;--sx:-28px;--sy:-55px;animation-duration:4.5s;animation-delay:2.6s;"></div>
+        <div class="splash-drop" style="width:5px;height:5px;bottom:22px;left:88px;--sx:-12px;--sy:-70px;animation-duration:4.5s;animation-delay:2.7s;"></div>
+        <div class="splash-drop" style="width:8px;height:8px;bottom:20px;left:100px;--sx:5px;--sy:-80px;animation-duration:4.5s;animation-delay:2.55s;"></div>
+        <div class="splash-drop" style="width:5px;height:5px;bottom:22px;left:118px;--sx:18px;--sy:-65px;animation-duration:4.5s;animation-delay:2.65s;"></div>
+        <div class="splash-drop" style="width:4px;height:4px;bottom:28px;left:135px;--sx:32px;--sy:-48px;animation-duration:4.5s;animation-delay:2.7s;"></div>
+        <div class="splash-drop" style="width:3px;height:3px;bottom:32px;left:80px;--sx:-40px;--sy:-35px;animation-duration:4.5s;animation-delay:2.75s;"></div>
+        <div class="splash-drop" style="width:3px;height:3px;bottom:32px;left:128px;--sx:44px;--sy:-30px;animation-duration:4.5s;animation-delay:2.75s;"></div>
+        <div class="whale-group">
+          <svg width="180" height="160" viewBox="0 0 180 160" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="80" cy="90" rx="68" ry="38" fill="#1a4a6e" stroke="#0d3555" stroke-width="1.5"/>
+            <ellipse cx="85" cy="105" rx="42" ry="18" fill="#2a6a9e" opacity="0.5"/>
+            <ellipse cx="24" cy="84" rx="28" ry="22" fill="#1a4a6e" stroke="#0d3555" stroke-width="1.5"/>
+            <path d="M8 92 Q20 100 36 94" stroke="#0d3555" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <circle cx="18" cy="80" r="4" fill="#0d3555"/>
+            <circle cx="17" cy="79" r="1.5" fill="white" opacity="0.7"/>
+            <path d="M60 52 Q64 30 62 12" stroke="rgba(160,230,255,0.7)" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M62 12 Q58 4 66 2 Q74 0 70 8" stroke="rgba(160,230,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M62 12 Q70 6 72 14" stroke="rgba(160,230,255,0.4)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <path d="M55 100 Q70 130 48 148 Q30 152 38 128 Q44 112 55 100Z" fill="#154060" stroke="#0d3555" stroke-width="1"/>
+            <path d="M95 55 Q108 30 120 52 Q110 58 95 55Z" fill="#154060" stroke="#0d3555" stroke-width="1"/>
+            <path d="M145 82 Q168 60 172 72 Q166 88 155 90 Q168 96 170 108 Q166 120 145 102 Q138 90 145 82Z" fill="#154060" stroke="#0d3555" stroke-width="1"/>
+            <ellipse cx="80" cy="108" rx="35" ry="10" fill="rgba(0,229,160,0.08)"/>
+            <path d="M20 128 Q35 118 50 128 Q65 138 80 125 Q95 112 110 122 Q125 132 140 118" stroke="rgba(26,200,232,0.6)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M30 138 Q45 130 60 138 Q75 146 90 134 Q105 122 120 132" stroke="rgba(0,229,160,0.4)" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div style="height:20px;"></div>
+  </div>
+
+  <!-- Wave: ocean → sand -->
+  <svg class="wave-svg" viewBox="0 0 1440 60" preserveAspectRatio="none" style="background:#011a28;">
+    <defs>
+      <linearGradient id="wg1" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#f0e4b8"/><stop offset="50%" stop-color="#eedbb0"/><stop offset="100%" stop-color="#e8d49e"/>
+      </linearGradient>
+    </defs>
+    <path d="M0,8 C200,60 380,0 580,38 C740,65 920,8 1120,42 C1260,62 1370,18 1440,30 L1440,60 L0,60 Z" fill="url(#wg1)"/>
+    <path d="M0,8 C200,60 380,0 580,38 C740,65 920,8 1120,42 C1260,62 1370,18 1440,30" stroke="rgba(0,229,160,0.3)" stroke-width="1.5" fill="none"/>
+  </svg>
+
+  <!-- SAND BODY -->
+  <div class="sand-body">
+    <!-- Ripple effect -->
+    <div class="sand-ripple"></div>
+
+    <!-- Floating decorative sea life -->
+    <div class="sand-deco" style="left:18px;top:60px;animation-duration:4s;">🐠</div>
+    <div class="sand-deco" style="left:22px;top:160px;animation-duration:5.5s;animation-delay:1s;">🦀</div>
+    <div class="sand-deco" style="right:20px;top:50px;animation-duration:4.5s;animation-delay:.5s;">🐙</div>
+    <div class="sand-deco" style="right:16px;top:170px;animation-duration:6s;animation-delay:2s;">🦞</div>
+    <div class="sand-deco" style="left:50%;top:80px;transform:translateX(-50%);animation-duration:5s;animation-delay:1.5s;font-size:22px;">🐚</div>
+
+    <div class="main-grid">
+
+      <!-- LEFT -->
+      <div class="stack">
+        <div class="card">
+          <div class="corner-glow"></div>
+          <div class="ctitle"><span class="pip"></span><span contenteditable="false">About PRCSQA</span></div>
+          <p contenteditable="false">The Pacific Regional Chapter of the Society of Quality Assurance serves as the focal point for QA interests across California, Washington, Oregon, Idaho, Nevada, Hawaii, Alaska, and parts of Alberta and the Yukon Territory. We foster connections among QA professionals in government, industry, and academia, and sponsor educational programs in quality assurance.</p>
+          <p style="margin-top:9px;" contenteditable="false">Our membership spans Life Science industries including Pharmaceuticals, Environmental, Medical Devices, and CROs — with deep expertise in GLPs, GCPs, cGMPs, and ISO.</p>
+        </div>
+        <div class="card gold-top">
+          <div class="ctitle" style="color:var(--driftwood);">
+            <span class="pip gold"></span><span contenteditable="false">PRCSQA Annual Meeting</span>
+          </div>
+          <p contenteditable="false">Every year PRCSQA organizes its Annual Meeting, connecting members with industry experts and regulatory agency representatives. Topics span <strong>GLP, GCP, GCLP</strong> and <strong>cGMP</strong> across pharma, biotech, environmental, medical device, and other life science industries.</p>
+        </div>
+      </div>
+
+      <!-- CENTER -->
+      <div class="center-card" style="background:linear-gradient(145deg, rgba(224,248,242,0.97) 0%, rgba(205,240,228,0.95) 50%, rgba(220,244,255,0.96) 100%); border:1px solid rgba(0,180,130,0.18);">
+        <div class="coral-deco">🪸</div>
+        <div class="ctitle" style="color:#0a5a3a; font-size:22px;">
+          <span class="pip green"></span><span contenteditable="false">Benefits of Membership</span>
+        </div>
+        <ul class="starfish-list" style="margin-bottom:14px;">
+          <li><span contenteditable="false">Participation in the PRCSQA member community</span></li>
+          <li><span contenteditable="false">Discounts on PRCSQA events</span></li>
+          <li><span contenteditable="false">Professional development opportunities</span></li>
+          <li><span contenteditable="false">Networking with QA professionals region-wide</span></li>
+          <li><span contenteditable="false">Access to the members-only section of the chapter website</span></li>
+        </ul>
+        <div style="border-top:1px solid rgba(0,180,100,0.15); padding-top:14px; margin-top:auto;">
+          <div class="ctitle" style="color:#9a5a1a; font-size:18px;">
+            <span class="pip" style="background:#e07820;box-shadow:0 0 8px rgba(224,120,32,0.6);"></span>
+            <span contenteditable="false">PRCSQA Needs Venues!</span>
+          </div>
+          <p contenteditable="false">We need company sponsors to provide meeting spaces for our Annual Meeting and local meet-ups. Using financial resources on scholarships is preferable to subsidizing hotel costs — please contact a PRCSQA officer if your company has conference space available!</p>
+        </div>
+      </div>
+
+      <!-- RIGHT -->
+      <div class="stack">
+        <div class="card green-top">
+          <div class="ctitle" style="color:#1a6644;">
+            <span class="pip green"></span><span contenteditable="false">Supporting SQA &amp; PRCSQA</span>
+          </div>
+          <p contenteditable="false">The Quality College Meetings and PRCSQA Fall meeting are planned to move forward this year — dates to be determined. Stay connected for updates on all upcoming events and opportunities.</p>
+        </div>
+
+        <div class="card sand-top shell-list" style="background:linear-gradient(135deg,rgba(255,248,220,0.97),rgba(245,228,178,0.95)); border-color:rgba(180,140,50,0.2);">
+          <div class="ocean-bg-deco">🐚</div>
+          <div class="ctitle" style="color:var(--driftwood);">
+            <span class="pip sand"></span><span contenteditable="false">2026 Chapter Objectives</span>
+          </div>
+          <ul>
+            <li><span contenteditable="false">Submit PRCSQA Poster at Annual SQA Meeting</span></li>
+            <li><span contenteditable="false">Include regional colleges, universities &amp; businesses in chapter news</span></li>
+            <li><span contenteditable="false">Develop and present chapter webinars</span></li>
+            <li><span contenteditable="false">Conduct PRCSQA Annual Meeting in Fall timeframe</span></li>
+            <li><span contenteditable="false">Maintain active presence on Facebook, LinkedIn &amp; Twitter</span></li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Sponsor strip -->
+    <div class="sponsor-strip">
+      <p>🤝 <strong contenteditable="false">Interested in Sponsoring PRCSQA?</strong> <span contenteditable="false">Your support funds scholarships, educational opportunities, and chapter events for QA professionals across the Pacific region.</span></p>
+      <div style="display:flex;align-items:center;gap:18px;flex-shrink:0;">
+        <!-- Decorative QR code SVG -->
+        <div style="background:white;border-radius:10px;padding:7px;box-shadow:0 0 18px rgba(0,229,160,0.3);border:1px solid rgba(0,229,160,0.4);">
+          <svg width="72" height="72" viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg" style="display:block;">
+            <!-- Top-left finder -->
+            <rect x="4" y="4" width="22" height="22" rx="3" fill="#011a28"/>
+            <rect x="7" y="7" width="16" height="16" rx="2" fill="white"/>
+            <rect x="10" y="10" width="10" height="10" rx="1" fill="#00e5a0"/>
+            <!-- Top-right finder -->
+            <rect x="46" y="4" width="22" height="22" rx="3" fill="#011a28"/>
+            <rect x="49" y="7" width="16" height="16" rx="2" fill="white"/>
+            <rect x="52" y="10" width="10" height="10" rx="1" fill="#00e5a0"/>
+            <!-- Bottom-left finder -->
+            <rect x="4" y="46" width="22" height="22" rx="3" fill="#011a28"/>
+            <rect x="7" y="49" width="16" height="16" rx="2" fill="white"/>
+            <rect x="10" y="52" width="10" height="10" rx="1" fill="#00e5a0"/>
+            <!-- Data modules - random but realistic looking pattern -->
+            <rect x="30" y="4"  width="4" height="4" rx="1" fill="#011a28"/>
+            <rect x="36" y="4"  width="4" height="4" rx="1" fill="#011a28"/>
+            <rect x="42" y="4"  width="4" height="4" rx="1" fill="#011a28"/>
+            <rect x="30" y="10" width="4" height="4" rx="1" fill="#011a28"/>
+            <rect x="36" y="10" width="4" height="4" rx="1" fill="#0f7aaa"/>
+            <rect x="42" y="10" width="4" height="4" rx="1" fill="#011a28"/>
+            <rect x="30" y="16" width="4" height="4" rx="1" fill="#011a28"/>
+            <rect x="36" y="16" width="4" height="4" rx="1" fill="#011a28"/>
+            <rect x="30" y="22" width="4" height="4" rx="1" fill="#0f7aaa"/>
+            <rect x="42" y="16" width="4" height="4" rx="1" fill="#011a28"/>
+            <rect x="4"  y="30" width="4" height="4" rx="1" fill="#011a28"/>
+            <rect x="10" y="30" width="4" height="4" rx="1" fill="#0f7aaa"/>
+            <rect x="16" y="30" width="4" height="4" rx="1" fill="#011a28"/>
+            <rect x="22" y="30" width="4" height="4" rx="1" fill="#011a28"/>
+            <rect x="30" y="30" width="4" height="4" rx="1" fill="#00e5a0"/>
+            <rect x="36" y="30" width="4" height="4" rx="1" fill="#011a28"/>
+            <rect x="42" y="30" width="4" height="4" rx="1" fill="#011a28"/>
+            <rect x="48" y="30" width="4" height="4" rx="1" fill="#0f7aaa"/>
+            <rect x="54" y="30" width="4" height="4" rx="1" fill="#011a28"/>
+            <rect x="60" y="30" width="4" height="4" rx="1" fill="#011a28"/>
+            <rect x="4"  y="36" width="4" height="4" rx="1" fill="#011a28"/>
+            <rect x="16" y="36" width="4" height="4" rx="1" fill="#011a28"/>
+            <rect x="22" y="36" width="4" height="4" rx="1" fill="#0f7aaa"/>
+            <rect x="30" y="36" width="4" height="4" rx="1" fill="#011a28"/>
+            <rect x="42" y="36" width="4" height="4" rx="1" fill="#00e5a0"/>
+            <rect x="48" y="36" width="4" height="4" rx="1" fill="#011a28"/>
+            <rect x="60" y="36" width="4" height="4" rx="1" fill="#0f7aaa"/>
+            <rect x="4"  y="42" width="4" height="4" rx="1" fill="#0f7aaa"/>
+            <rect x="10" y="42" width="4" height="4" rx="1" fill="#011a28"/>
+            <rect x="22" y="42" width="4" height="4" rx="1" fill="#011a28"/>
+            <rect x="30" y="42" width="4" height="4" rx="1" fill="#011a28"/>
+            <rect x="36" y="42" width="4" height="4" rx="1" fill="#0f7aaa"/>
+            <rect x="54" y="42" width="4" height="4" rx="1" fill="#011a28"/>
+            <rect x="60" y="42" width="4" height="4" rx="1" fill="#011a28"/>
+            <rect x="30" y="48" width="4" height="4" rx="1" fill="#00e5a0"/>
+            <rect x="36" y="48" width="4" height="4" rx="1" fill="#011a28"/>
+            <rect x="42" y="48" width="4" height="4" rx="1" fill="#011a28"/>
+            <rect x="48" y="48" width="4" height="4" rx="1" fill="#0f7aaa"/>
+            <rect x="54" y="48" width="4" height="4" rx="1" fill="#011a28"/>
+            <rect x="60" y="48" width="4" height="4" rx="1" fill="#0f7aaa"/>
+            <rect x="30" y="54" width="4" height="4" rx="1" fill="#011a28"/>
+            <rect x="42" y="54" width="4" height="4" rx="1" fill="#0f7aaa"/>
+            <rect x="48" y="54" width="4" height="4" rx="1" fill="#011a28"/>
+            <rect x="60" y="54" width="4" height="4" rx="1" fill="#011a28"/>
+            <rect x="30" y="60" width="4" height="4" rx="1" fill="#0f7aaa"/>
+            <rect x="36" y="60" width="4" height="4" rx="1" fill="#00e5a0"/>
+            <rect x="48" y="60" width="4" height="4" rx="1" fill="#011a28"/>
+            <rect x="54" y="60" width="4" height="4" rx="1" fill="#0f7aaa"/>
+            <rect x="60" y="60" width="4" height="4" rx="1" fill="#011a28"/>
+          </svg>
+        </div>
+        <div style="text-align:center;">
+          <div class="semail" contenteditable="false">📧 sqa-prcsqaboard@connectedcommunity.org</div>
+          <div style="font-size:10px;color:rgba(0,229,160,0.5);margin-top:6px;letter-spacing:1px;">SCAN TO CONNECT</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wave: sand → BOD -->
+  <svg class="wave-svg" viewBox="0 0 1440 55" preserveAspectRatio="none" style="background:#e8d49e;">
+    <path d="M0,42 C220,0 440,55 700,24 C900,6 1100,46 1320,20 C1380,10 1420,30 1440,22 L1440,55 L0,55 Z" fill="#011a28"/>
+    <path d="M0,42 C220,0 440,55 700,24 C900,6 1100,46 1320,20 C1380,10 1420,30 1440,22" stroke="rgba(0,229,160,0.25)" stroke-width="1.5" fill="none"/>
+  </svg>
+
+  <!-- BOD BAND -->
+  <div class="bod-band">
+    <div class="bod-header">
+      <div>
+        <div class="bod-title" contenteditable="false">2026 Board of Directors</div>
+        <div class="bod-sub" contenteditable="false">Steering the Ship · Pacific Regional Chapter SQA</div>
+      </div>
+    </div>
+    <div class="glow-line"></div>
+
+    <div class="people-row">
+
+      <div class="person">
+        <div class="p-role officer-lbl" contenteditable="false">Past President</div>
+        <div class="avatar-wrap"><div class="glow-ring" style="box-shadow:0 0 28px rgba(0,229,160,0.9), 0 0 12px rgba(0,229,160,0.6);border:2px solid rgba(0,229,160,0.6);"></div>
+        <svg class="avatar lg" viewBox="0 0 60 60"><defs><radialGradient id="a1" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#0f7aaa"/><stop offset="100%" stop-color="#011828"/></radialGradient></defs><circle cx="30" cy="30" r="30" fill="url(#a1)"/><circle cx="30" cy="22" r="11" fill="#1a90bb" opacity=".9"/><ellipse cx="30" cy="47" rx="18" ry="12" fill="#1a90bb" opacity=".9"/><text x="30" y="26" text-anchor="middle" font-size="10" fill="white" font-family="sans-serif" font-weight="bold">JK</text></svg></div>
+        <div class="p-name" contenteditable="false">Jera Kantz</div>
+      </div>
+
+      <div class="person">
+        <div class="p-role officer-lbl" contenteditable="false">President</div>
+        <div class="avatar-wrap"><div class="glow-ring" style="box-shadow:0 0 28px rgba(0,229,160,0.9), 0 0 12px rgba(0,229,160,0.6);border:2px solid rgba(0,229,160,0.6);"></div>
+        <svg class="avatar lg" viewBox="0 0 60 60"><defs><radialGradient id="a2" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#1a607a"/><stop offset="100%" stop-color="#011828"/></radialGradient></defs><circle cx="30" cy="30" r="30" fill="url(#a2)"/><circle cx="30" cy="22" r="11" fill="#2a8faa" opacity=".9"/><ellipse cx="30" cy="47" rx="18" ry="12" fill="#2a8faa" opacity=".9"/><text x="30" y="26" text-anchor="middle" font-size="10" fill="white" font-family="sans-serif" font-weight="bold">VD</text></svg></div>
+        <div class="p-name" contenteditable="false">Verena von Dehn</div>
+      </div>
+
+      <div class="person">
+        <div class="p-role officer-lbl" contenteditable="false">Vice President</div>
+        <div class="avatar-wrap"><div class="glow-ring" style="box-shadow:0 0 28px rgba(0,229,160,0.9), 0 0 12px rgba(0,229,160,0.6);border:2px solid rgba(0,229,160,0.6);"></div>
+        <svg class="avatar lg" viewBox="0 0 60 60"><defs><radialGradient id="a3" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#0d6a8a"/><stop offset="100%" stop-color="#011828"/></radialGradient></defs><circle cx="30" cy="30" r="30" fill="url(#a3)"/><circle cx="30" cy="22" r="11" fill="#1c9bba" opacity=".9"/><ellipse cx="30" cy="47" rx="18" ry="12" fill="#1c9bba" opacity=".9"/><text x="30" y="26" text-anchor="middle" font-size="10" fill="white" font-family="sans-serif" font-weight="bold">CP</text></svg></div>
+        <div class="p-name" contenteditable="false">Callie Palmer</div>
+      </div>
+
+      <div class="person">
+        <div class="p-role officer-lbl" contenteditable="false">Treasurer</div>
+        <div class="avatar-wrap"><div class="glow-ring" style="box-shadow:0 0 28px rgba(0,229,160,0.9), 0 0 12px rgba(0,229,160,0.6);border:2px solid rgba(0,229,160,0.6);"></div>
+        <svg class="avatar lg" viewBox="0 0 60 60"><defs><radialGradient id="a4" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#145a72"/><stop offset="100%" stop-color="#011828"/></radialGradient></defs><circle cx="30" cy="30" r="30" fill="url(#a4)"/><circle cx="30" cy="22" r="11" fill="#24889a" opacity=".9"/><ellipse cx="30" cy="47" rx="18" ry="12" fill="#24889a" opacity=".9"/><text x="30" y="26" text-anchor="middle" font-size="10" fill="white" font-family="sans-serif" font-weight="bold">MR</text></svg></div>
+        <div class="p-name" contenteditable="false">Melinda Russell</div>
+      </div>
+
+      <div class="person">
+        <div class="p-role officer-lbl" contenteditable="false">Secretary</div>
+        <div class="avatar-wrap"><div class="glow-ring" style="box-shadow:0 0 28px rgba(0,229,160,0.9), 0 0 12px rgba(0,229,160,0.6);border:2px solid rgba(0,229,160,0.6);"></div>
+        <svg class="avatar lg" viewBox="0 0 60 60"><defs><radialGradient id="a5" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#094d67"/><stop offset="100%" stop-color="#011828"/></radialGradient></defs><circle cx="30" cy="30" r="30" fill="url(#a5)"/><circle cx="30" cy="22" r="11" fill="#197d8a" opacity=".9"/><ellipse cx="30" cy="47" rx="18" ry="12" fill="#197d8a" opacity=".9"/><text x="30" y="26" text-anchor="middle" font-size="10" fill="white" font-family="sans-serif" font-weight="bold">AM</text></svg></div>
+        <div class="p-name" contenteditable="false">Amit Meghani</div>
+      </div>
+
+      <div class="v-divider"></div>
+
+      <div class="person">
+        <div class="p-role director-lbl" contenteditable="false">Director</div>
+        <div class="avatar-wrap"><div class="glow-ring" style="box-shadow:0 0 22px rgba(0,229,160,0.85), 0 0 10px rgba(0,229,160,0.5);border:2px solid rgba(0,229,160,0.55);"></div>
+        <svg class="avatar sm" viewBox="0 0 48 48"><defs><radialGradient id="b1" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#0a4060"/><stop offset="100%" stop-color="#010e18"/></radialGradient></defs><circle cx="24" cy="24" r="24" fill="url(#b1)"/><circle cx="24" cy="17" r="9" fill="#1a6e88" opacity=".9"/><ellipse cx="24" cy="38" rx="14" ry="9" fill="#1a6e88" opacity=".9"/><text x="24" y="21" text-anchor="middle" font-size="9" fill="white" font-family="sans-serif" font-weight="bold">KK</text></svg></div>
+        <div class="p-name sm" contenteditable="false">Katherine Kovac</div>
+      </div>
+
+      <div class="person">
+        <div class="p-role director-lbl" contenteditable="false">Director</div>
+        <div class="avatar-wrap"><div class="glow-ring" style="box-shadow:0 0 22px rgba(0,229,160,0.85), 0 0 10px rgba(0,229,160,0.5);border:2px solid rgba(0,229,160,0.55);"></div>
+        <svg class="avatar sm" viewBox="0 0 48 48"><defs><radialGradient id="b2" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#083852"/><stop offset="100%" stop-color="#010e18"/></radialGradient></defs><circle cx="24" cy="24" r="24" fill="url(#b2)"/><circle cx="24" cy="17" r="9" fill="#186072" opacity=".9"/><ellipse cx="24" cy="38" rx="14" ry="9" fill="#186072" opacity=".9"/><text x="24" y="21" text-anchor="middle" font-size="9" fill="white" font-family="sans-serif" font-weight="bold">CC</text></svg></div>
+        <div class="p-name sm" contenteditable="false">Caroline Clifford</div>
+      </div>
+
+      <div class="person">
+        <div class="p-role director-lbl" contenteditable="false">Director</div>
+        <div class="avatar-wrap"><div class="glow-ring" style="box-shadow:0 0 22px rgba(0,229,160,0.85), 0 0 10px rgba(0,229,160,0.5);border:2px solid rgba(0,229,160,0.55);"></div>
+        <svg class="avatar sm" viewBox="0 0 48 48"><defs><radialGradient id="b3" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#0d4862"/><stop offset="100%" stop-color="#010e18"/></radialGradient></defs><circle cx="24" cy="24" r="24" fill="url(#b3)"/><circle cx="24" cy="17" r="9" fill="#1d7882" opacity=".9"/><ellipse cx="24" cy="38" rx="14" ry="9" fill="#1d7882" opacity=".9"/><text x="24" y="21" text-anchor="middle" font-size="9" fill="white" font-family="sans-serif" font-weight="bold">JH</text></svg></div>
+        <div class="p-name sm" contenteditable="false">J.R. Hills</div>
+      </div>
+
+      <div class="person">
+        <div class="p-role director-lbl" contenteditable="false">Director</div>
+        <div class="avatar-wrap"><div class="glow-ring" style="box-shadow:0 0 22px rgba(0,229,160,0.85), 0 0 10px rgba(0,229,160,0.5);border:2px solid rgba(0,229,160,0.55);"></div>
+        <svg class="avatar sm" viewBox="0 0 48 48"><defs><radialGradient id="b4" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#0a3d5a"/><stop offset="100%" stop-color="#010e18"/></radialGradient></defs><circle cx="24" cy="24" r="24" fill="url(#b4)"/><circle cx="24" cy="17" r="9" fill="#1a6d7a" opacity=".9"/><ellipse cx="24" cy="38" rx="14" ry="9" fill="#1a6d7a" opacity=".9"/><text x="24" y="21" text-anchor="middle" font-size="9" fill="white" font-family="sans-serif" font-weight="bold">ST</text></svg></div>
+        <div class="p-name sm" contenteditable="false">Steve Thompson</div>
+      </div>
+
+      <div class="person">
+        <div class="p-role liaison-lbl" contenteditable="false">Board Liaison</div>
+        <div class="avatar-wrap"><div class="glow-ring" style="box-shadow:0 0 26px rgba(0,229,160,0.9), 0 0 12px rgba(0,229,160,0.6);border:2px solid rgba(0,229,160,0.65);"></div>
+        <svg class="avatar sm" viewBox="0 0 48 48"><defs><radialGradient id="b5" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#0c4562"/><stop offset="100%" stop-color="#010e18"/></radialGradient></defs><circle cx="24" cy="24" r="24" fill="url(#b5)"/><circle cx="24" cy="17" r="9" fill="#1c7588" opacity=".9"/><ellipse cx="24" cy="38" rx="14" ry="9" fill="#1c7588" opacity=".9"/><text x="24" y="21" text-anchor="middle" font-size="9" fill="white" font-family="sans-serif" font-weight="bold">AM</text></svg></div>
+        <div class="p-name sm" contenteditable="false">Ashley Moore</div>
+      </div>
+
+      <div class="person">
+        <div class="p-role liaison-lbl" contenteditable="false">SQA Liaison</div>
+        <div class="avatar-wrap"><div class="glow-ring" style="box-shadow:0 0 26px rgba(0,229,160,0.9), 0 0 12px rgba(0,229,160,0.6);border:2px solid rgba(0,229,160,0.65);"></div>
+        <svg class="avatar sm" viewBox="0 0 48 48"><defs><radialGradient id="b6" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#0e3a52"/><stop offset="100%" stop-color="#010e18"/></radialGradient></defs><circle cx="24" cy="24" r="24" fill="url(#b6)"/><circle cx="24" cy="17" r="9" fill="#1e6a72" opacity=".9"/><ellipse cx="24" cy="38" rx="14" ry="9" fill="#1e6a72" opacity=".9"/><text x="24" y="21" text-anchor="middle" font-size="9" fill="white" font-family="sans-serif" font-weight="bold">RF</text></svg></div>
+        <div class="p-name sm" contenteditable="false">Ren Forbes</div>
+      </div>
+
+    </div>
+
+    <div class="footer-line" contenteditable="false">
+      ◈ ◈ ◈ ◈ ◈ ◈ ◈ ◈ ◈ ◈ ◈ ◈ ◈ ◈ ◈ ◈ ◈ ◈ ◈<br>
+      Pacific Regional Chapter · Society of Quality Assurance · 2026 Annual Conference
+    </div>
+  </div>
+
+</div><!-- /poster -->
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  let editMode = false;
+
+  function freezeAndPrint() {
+    // Calculate the whale breach cycle: total 4.5s, delay 1s
+    // Peak breach is at ~35% into the animation = ~1.575s after start
+    // We need to set a negative animation-delay to freeze at peak
+    const whaleGroup = document.querySelector('.whale-group');
+    const splashRings = document.querySelectorAll('.splash-ring, .splash-ring2');
+    const splashDrops = document.querySelectorAll('.splash-drop');
+
+    // Freeze whale at peak breach (~35% of 4.5s = 1.575s in)
+    const peakTime = -(1 + 4.5 * 0.35); // negative delay = jump to that point
+    whaleGroup.style.animationDelay = peakTime + 's';
+    whaleGroup.style.animationPlayState = 'paused';
+
+    // Freeze splash at matching moment
+    splashRings.forEach(el => {
+      el.style.animationDelay = peakTime + 's';
+      el.style.animationPlayState = 'paused';
+    });
+    splashDrops.forEach(el => {
+      el.style.animationPlayState = 'paused';
+    });
+
+    // Also pause all floating particles for a clean print
+    document.querySelectorAll('.p-dot, .sand-deco, .aurora').forEach(el => {
+      el.style.animationPlayState = 'paused';
+    });
+
+    // Hide toolbar, trigger print, restore everything after
+    const toolbar = document.getElementById('toolbar');
+    const poster = document.getElementById('poster');
+    toolbar.style.display = 'none';
+
+    // Force body/html to exact poster size so print captures everything
+    const posterW = 1440;
+    const posterH = poster.offsetHeight;
+
+    // Calculate scale to fit within the print area (landscape A3/Tabloid ~= 1122x793pt at 96dpi)
+    // Use a conservative fit so nothing clips
+    const printW = window.screen.width;
+    const printH = window.screen.height;
+    const scale = Math.min(printW / posterW, printH / posterH) * 0.92;
+
+    poster.style.transformOrigin = 'top left';
+    poster.style.transform = `scale(${scale})`;
+    poster.style.position = 'fixed';
+    poster.style.top = '0';
+    poster.style.left = '0';
+    poster.style.width = posterW + 'px';
+    poster.style.borderRadius = '0';
+    document.body.style.overflow = 'hidden';
+    document.body.style.margin = '0';
+    document.body.style.padding = '0';
+    document.body.style.background = 'white';
+    document.documentElement.style.overflow = 'hidden';
+
+    setTimeout(() => {
+      window.print();
+      // Restore after print dialog closes
+      setTimeout(() => {
+        toolbar.style.display = '';
+        poster.style.transform = '';
+        poster.style.transformOrigin = '';
+        poster.style.position = '';
+        poster.style.top = '';
+        poster.style.left = '';
+        poster.style.width = '';
+        poster.style.borderRadius = '';
+        document.body.style.overflow = '';
+        document.body.style.margin = '';
+        document.body.style.padding = '';
+        document.body.style.background = '';
+        document.documentElement.style.overflow = '';
+        whaleGroup.style.animationDelay = '1s';
+        whaleGroup.style.animationPlayState = 'running';
+        splashRings.forEach(el => {
+          el.style.animationDelay = '1s';
+          el.style.animationPlayState = 'running';
+        });
+        splashDrops.forEach(el => { el.style.animationPlayState = 'running'; });
+        document.querySelectorAll('.p-dot, .sand-deco, .aurora').forEach(el => {
+          el.style.animationPlayState = 'running';
+        });
+      }, 3000);
+    }, 200);
+  }
+
+  function toggleEditMode() {
+    editMode = !editMode;
+    const all = document.querySelectorAll('[contenteditable]');
+    const icon = document.getElementById('editIcon');
+    const label = document.getElementById('editLabel');
+    const hint = document.getElementById('edit-hint');
+    const btn = document.getElementById('toggleEdit');
+    if (editMode) {
+      document.body.classList.add('edit-mode');
+      all.forEach(el => el.setAttribute('contenteditable', 'true'));
+      btn.classList.add('active');
+      icon.textContent = '🔒';
+      label.textContent = 'Lock Editing';
+      hint.textContent = 'Click any glowing text field to edit it';
+    } else {
+      document.body.classList.remove('edit-mode');
+      all.forEach(el => el.setAttribute('contenteditable', 'false'));
+      btn.classList.remove('active');
+      icon.textContent = '✏️';
+      label.textContent = 'Enable Editing';
+      hint.textContent = 'Editing locked — enable to make changes';
+    }
+  }
+
+  function saveHTML() {
+    const wasEditing = editMode;
+    if (wasEditing) toggleEditMode();
+    const toolbar = document.getElementById('toolbar');
+    toolbar.style.display = 'none';
+    const html = '<!DOCTYPE html>\n<html lang="en">\n' + document.documentElement.innerHTML + '\n</html>';
+    toolbar.style.display = '';
+    if (wasEditing) toggleEditMode(
